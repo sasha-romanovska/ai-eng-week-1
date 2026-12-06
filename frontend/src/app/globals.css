@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --surface: #ffffff;
+  --sidebar: #f9f9f9;
+  --hover: #ececec;
+  --bubble: #f1f1f1;
+  --border: #e3e3e3;
+  --muted: #8f8f8f;
+  --danger: #d93025;
+  --code-bg: #f4f4f4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #212121;
+    --foreground: #ececec;
+    --surface: #303030;
+    --sidebar: #171717;
+    --hover: #2f2f2f;
+    --bubble: #303030;
+    --border: #3a3a3a;
+    --muted: #9b9b9b;
+    --danger: #ff6b6b;
+    --code-bg: #171717;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Readable formatting for the assistant's Markdown answers */
+.prose-chat {
+  line-height: 1.7;
+}
+.prose-chat > * + * {
+  margin-top: 0.75em;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-weight: 600;
+  margin-top: 1.2em;
+}
+.prose-chat h1 { font-size: 1.5em; }
+.prose-chat h2 { font-size: 1.25em; }
+.prose-chat h3 { font-size: 1.1em; }
+.prose-chat ul { list-style: disc; padding-left: 1.5em; }
+.prose-chat ol { list-style: decimal; padding-left: 1.5em; }
+.prose-chat li + li { margin-top: 0.25em; }
+.prose-chat a { text-decoration: underline; }
+.prose-chat strong { font-weight: 600; }
+.prose-chat code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  background: var(--code-bg);
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+}
+.prose-chat pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75em;
+  padding: 1em;
+  overflow-x: auto;
+}
+.prose-chat pre code { background: none; padding: 0; }
+.prose-chat table { border-collapse: collapse; width: 100%; }
+.prose-chat th,
+.prose-chat td { border: 1px solid var(--border); padding: 0.4em 0.75em; text-align: left; }
+.prose-chat blockquote { border-left: 3px solid var(--border); padding-left: 1em; color: var(--muted); }
+
+/* Pulsing dot shown while waiting for the first token */
+.typing-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
